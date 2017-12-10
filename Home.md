@@ -48,34 +48,15 @@ sql  문장으로 들어와서 더해주며  jsp 파일로 보여주면 된다.
 
 
 ② 이수 구분별 학점내역을 보여준다. 
-/* <h2>이수 구분별 학점 조회</h2>	<hr>
-	<table border="1">
-		<thead>
-			<tr>
-				<td>교필</td>
-				<td>핵교</td>
-				<td>전지</td>
-				<td>전기</td>
-				<td>전선</td>
-				<td>총학점</td>
-			</tr>
-		</thead>
-		<tr>
-			<td><c:out value="${grades.get('교필')}"></c:out></td>
-			<td><c:out value="${grades.get('핵교')}"></c:out></td>	
-			<td><c:out value="${grades.get('전지')}"></c:out></td>
-			<td><c:out value="${grades.get('전기')}"></c:out></td>
-			<td><c:out value="${grades.get('전선')}"></c:out></td>
-			<td><c:out value="${grades.get('총학점')}"></c:out></td>
-		</tr>*/
+각각 학점을 교필 전지 등등으로 저장해 줄때 각각의 입력 값이 달랐다 하지만 이수학점 내역을 보여주고 총점을 
+구할때는 sum 이라는 sql 에서 설정해서 구하고 각각의 입력 값을 구할수있다.
+sum = courseService.getGrades("교필") + courseService.getGrades("핵교") + courseService.getGrades("전지")
+				+ courseService.getGrades("전기") + courseService.getGrades("전선");
 ③ ‘수강 신청하기’ 메뉴를 만들어 2018년 1학기에 신청할 예상 교과목을 입력받은 후, DB 에 저장한다.  
-<sf:form method="post"	action="${pageContext.request.contextPath}/enrolment"modelAttribute="course">
-		<table class="formtable">
 			<tr>	<td class="label">년도 :</td>
 			<td><sf:input class="control" path="year" type="text"value="2017" /><br />
 이런식으로 각각 년도와 각가의입력을 바꾼후 수정해주면 각각의 입력값으로 된다. 
 ④ ‘수강 신청 조회” 메뉴를 통해 2018년 1학기 신청 내역을 조회한다. 
-public String detailView2017_1(Model model) {
 		List<Course> courses = courseService.getDetail(2013, 1);
 		model.addAttribute("courses", courses);
 		return "detailView";
