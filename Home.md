@@ -48,9 +48,7 @@ sql  문장으로 들어와서 더해주며  jsp 파일로 보여주면 된다.
 
 
 ② 이수 구분별 학점내역을 보여준다. 
-  
- <h2>이수 구분별 학점 조회</h2>
-	<hr>
+/* <h2>이수 구분별 학점 조회</h2>	<hr>
 	<table border="1">
 		<thead>
 			<tr>
@@ -69,45 +67,16 @@ sql  문장으로 들어와서 더해주며  jsp 파일로 보여주면 된다.
 			<td><c:out value="${grades.get('전기')}"></c:out></td>
 			<td><c:out value="${grades.get('전선')}"></c:out></td>
 			<td><c:out value="${grades.get('총학점')}"></c:out></td>
-		</tr>
+		</tr>*/
 ③ ‘수강 신청하기’ 메뉴를 만들어 2018년 1학기에 신청할 예상 교과목을 입력받은 후, DB 에 저장한다.  
 <sf:form method="post"	action="${pageContext.request.contextPath}/enrolment"modelAttribute="course">
 		<table class="formtable">
 			<tr>	<td class="label">년도 :</td>
-			<td><sf:input class="control" path="year" type="text"	alue="2017" /><br /> <sf:errors cssClass="error" path="year"></sf:errors></td>
-			</tr>
- 
+			<td><sf:input class="control" path="year" type="text"value="2017" /><br />
 이런식으로 각각 년도와 각가의입력을 바꾼후 수정해주면 각각의 입력값으로 된다. 
-
 ④ ‘수강 신청 조회” 메뉴를 통해 2018년 1학기 신청 내역을 조회한다. 
-<h2>수강 신청 조회 메뉴</h2>
-	<hr>
-	<table>
-		<thead>
-			<tr>
-				<th>년도</th>
-				<th>학기</th>
-				<th>과목코드</th>
-				<th>과목명</th>
-				<th>이수 구분</th>
-				<th>학점</th>
-			</tr>
-		</thead>
-		
-		<tbody>
-		<c:forEach var="course" items="${courses}">
-			<tr>
-				<c:if test="${course.year==2017&&course.semester==1}">
-					<td><c:out value="${course.year}"></c:out></td>
-					<td><c:out value="${course.semester}"></c:out></td>
-					<td><c:out value="${course.subjectCode}"></c:out></td>
-					<td><c:out value="${course.subject}"></c:out></td>
-					<td><c:out value="${course.classification}"></c:out></td>
-					<td><c:out value="${course.grade}"></c:out></td>
-				</c:if>
-			<tr>
-		</c:forEach>
-		</tbody>
-
-
-
+public String detailView2017_1(Model model) {
+		List<Course> courses = courseService.getDetail(2013, 1);
+		model.addAttribute("courses", courses);
+		return "detailView";
+}각각의 해당년도와 학기를 설정해주고 보여주는 값을 설정해서 하나씩 링크 를  클릭할시에 mapping 하여 값을 설정하여 화면에 보여준다.
