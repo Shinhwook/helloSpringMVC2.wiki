@@ -14,59 +14,38 @@ public Course mapRow(ResultSet rs, int rowNum) throws SQLException {
 		course.setClassification(rs.getString("classification"));
 		course.setGrade(rs.getInt("grade"));
 		return course;
+
+Mysql로 기본 데이터값을 동일하게 설정해주고 이클립스에서도 같은 설정해주어야 서로 error가 없이 동일한 데이터를 주고 받는다.
+특히 프리미어키를 입력 할때 정확 하게 알고 기입해야 하면 여기는 과목 코드가 프리미어 키가 된다. 또한 로그인과 관리를 위해서 
+유저정보와 관리자 정보도 username 을 프리미어키로 정해서 설정해야 한다.  
 	
 
-2) 웹페이지 접속시 인증 유무를 체크한다. 인증된 경우, 아래 3)번 작업을 수행하고 미인증시 인 증을 위한 로그인 폼(username, password)을 출력한다. 
-<body onload='document.f.username.focus();'>
-	<h3>Custom Login with Username and Password</h3>
+2) 웹페이지 접속시 인증 유무를 체크한다. 인증된 경우, 아래 3)번 작업을 수행하고 미인증시 인 증을 위한 로그인 폼(username, password)을 출력한다.
 
-	<c:if test="${not empty logoutMsg}">
-		<div style="color: #0000ff"><h3>${logoutMsg}</h3>
-		</div>
-	</c:if> 
+접속시 인증 유무를 확인하기 위해서는 sercutity-context.xml 여기서 홈페이지에 들어가는  
+<security:intercept-url pattern="/" access="isAuthenticated()" />  값을 회원정보가 입력되면 들어가게
+설정해야 한다 .  LoginController 에서 로그인에 관련된 정보를 넣고 error 메세지나 Logout 값을 이 model의 속성값으로 
+집어 넣어 적용하면 login 되면 값이 출력 하게 된다.   
 
-
-
-	<form name='f' action="<c:url value="/login"/>" method='POST'>
-
-		<c:if test="${not empty errorMsg}">
-			<div style="color: #ff0000"><h3>${errorMsg}</h3>
-			</div>
-		</c:if>
-
-		<table>
-			<tr>
-				<td>User:</td>
-				<td><input type='text' name='username' value=''></td>
-			</tr>
-			<tr>
-				<td>Password:</td>
-				<td><input type='password' name='password' /></td>
-			</tr>
-			<tr>
-				<td colspan='2'><input name="submit" type="submit"
-					value="Login" /></td>
-			</tr>
-			<input type="hidden" name="${_csrf.parameterName}"value="${_csrf.token}" />
-		</table>
-	</form>
  
 3) ① 학기별 이수 학점 조회 ② 이수 구분별 학점 조회 ③ 수강 신청하기 ④ 수강 신청 조회 메 뉴가 나온다 
  
-
+helloSpringMVC2/  <-  로그인 하면 다음으로  이 값으로 인해서 학점관리홈페이지로 이동하게 된다.
+@RequestMapping(value = "/", method = RequestMethod.GET)
+	public String showhome(Locale locale, Model model) {
+		return "home";
+	}
+여기서 홈페이지가 시작 할수 있게 구성한다. 또한 여기서 로그아웃 이라는 값을 출력해서 만들면 위에 4개 
+항목과 같이 출력 한다.  
+ 
 ① 학년/학기별 이수 총 학점을 보여준다. 
-<tr>
-			<td>2017</td>
-			<td>2</td>
-			<td><c:set var="sum" value="0"></c:set> <c:forEach var="course"
-					items="${courses}">
-					<c:if test="${course.year==2017&&course.semester==2}">
-						<c:set var="sum" value="${sum+course.grade}"></c:set>
-					</c:if>
-				</c:forEach> <c:out value="${sum}"></c:out></td>
-			<td><a
-				href="${pageContext.request.contextPath}/detailView2017_2">링크</a></td>
-		</tr>
+public List<Course> getCoursesDetail(int year, int semester) {
+		String sqlStatement = "select * from courses where year=? and semester=?";
+
+		return jdbcTemplateObject.query(sqlStatement, new Object[] { year, semester }, new CourseMapper());
+	}
+각각 학년과 학기 별 총 학점을 보여주기위해서는 int year,int semester를 선택해서 
+sql  문장으로 들어와서 더해주며  jsp 파일로 보여주면 된다. 
 
 
 ② 이수 구분별 학점내역을 보여준다. 
