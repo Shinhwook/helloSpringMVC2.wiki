@@ -1,4 +1,4 @@
-Welcome to the helloSpringMVC2 wiki!
+## ### # # Welcome to the helloSpringMVC2 wiki!
 
 
 1) 본인이 지금까지 수강한 교과목을 MySQL DB에 저장한다. 
@@ -41,7 +41,6 @@ helloSpringMVC2/  <-  로그인 하면 다음으로  이 값으로 인해서 학
 ① 학년/학기별 이수 총 학점을 보여준다. 
 public List<Course> getCoursesDetail(int year, int semester) {
 		String sqlStatement = "select * from courses where year=? and semester=?";
-
 		return jdbcTemplateObject.query(sqlStatement, new Object[] { year, semester }, new CourseMapper());
 	}
 각각 학년과 학기 별 총 학점을 보여주기위해서는 int year,int semester를 선택해서 
@@ -72,14 +71,10 @@ sql  문장으로 들어와서 더해주며  jsp 파일로 보여주면 된다.
 			<td><c:out value="${grades.get('총학점')}"></c:out></td>
 		</tr>
 ③ ‘수강 신청하기’ 메뉴를 만들어 2018년 1학기에 신청할 예상 교과목을 입력받은 후, DB 에 저장한다.  
-<sf:form method="post"
-		action="${pageContext.request.contextPath}/enrolment"
-		modelAttribute="course">
+<sf:form method="post"	action="${pageContext.request.contextPath}/enrolment"modelAttribute="course">
 		<table class="formtable">
-			<tr>
-				<td class="label">년도 :</td>
-				<td><sf:input class="control" path="year" type="text"
-						value="2017" /><br /> <sf:errors cssClass="error" path="year"></sf:errors></td>
+			<tr>	<td class="label">년도 :</td>
+			<td><sf:input class="control" path="year" type="text"	alue="2017" /><br /> <sf:errors cssClass="error" path="year"></sf:errors></td>
 			</tr>
  
 이런식으로 각각 년도와 각가의입력을 바꾼후 수정해주면 각각의 입력값으로 된다. 
